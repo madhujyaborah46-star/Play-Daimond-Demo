@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Play Diamond Demo</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: #f2f2f2;
+  text-align: center;
+}
+
+header {
+  background: #222;
+  color: white;
+  padding: 20px;
+}
+
+.demo {
+  color: red;
+  font-weight: bold;
+  padding: 15px;
+}
+
+.slot {
+  background: white;
+  margin: 10px auto;
+  padding: 15px;
+  max-width: 400px;
+  border-radius: 10px;
+}
+
+.time {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.number {
+  font-size: 35px;
+  font-weight: bold;
+  margin: 8px;
+}
+
+input {
+  width: 80px;
+  padding: 8px;
+  font-size: 18px;
+  text-align: center;
+}
+
+button {
+  padding: 8px 15px;
+  margin: 5px;
+  font-size: 16px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Play Diamond Demo</h1>
+</header>
+
+<div class="demo">
+  DEMO • NON-GAMBLING RESULT
+</div>
+
+<div id="results"></div>
+
+<script>
+
+const results = document.getElementById("results");
+
+let start = 9 * 60;
+let end = 19 * 60;
+
+let today = new Date().toISOString().slice(0, 10);
+
+let savedDate = localStorage.getItem("demoDate");
+
+if (savedDate !== today) {
+  localStorage.removeItem("demoResults");
+  localStorage.setItem("demoDate", today);
+}
+
+let savedResults =
+  JSON.parse(localStorage.getItem("demoResults")) || {};
+
+let slotNumber = 0;
+
+for (let minutes = start; minutes <= end; minutes += 15) {
+
+  let hour = Math.floor(minutes / 60);
+  let minute = minutes % 60;
+
+  let ampm = hour >= 12 ? "PM" : "AM";
+
+  let displayHour = hour % 12;
+  if (displayHour === 0) displayHour = 12;
+
+  let time =
+    displayHour + ":" +
+    String(minute).padStart(2, "0") +
+    " " + ampm;
+
+  let savedValue = savedResults[slotNumber] || "00";
+
+  let box = document.createElement("div");
+  box.className = "slot";
+
+  box.innerHTML = `
+    <div class="time">${time}</div>
+
+    <div class="number" id="number${slotNumber}">
+      ${savedValue}
+    </div>
+
+    <input
+      id="input${slotNumber}"
+      type="number"
+      min="0"
+      max="99"
+      placeholder="00"
+    >
+
+    <br>
+
+    <button onclick="updateResult(${slotNumber})">
+      Save Result
+    </button>
+  `;
+
+  results.appendChild(box);
+
+  slotNumber++;
+}
+
+function updateResult(id) {
+
+  let input = document.getElementById("input" + id);
+  let number = document.getElementById("number" + id);
+
+  let value = Number(input.value);
+
+  if (input.value === "" || value < 0 || value > 99) {
+    alert("00 se 99 ke beech number likhiye.");
+    return;
+  }
+
+  let formatted =
+    String(value).padStart(2, "0");
+
+  number.textContent = formatted;
+
+  savedResults[id] = formatted;
+
+  localStorage.setItem(
+    "demoResults",
+    JSON.stringify(savedResults)
+  );
+
+  input.value = "";
+
+  alert("Demo result saved!");
+}
+
+</script>
+
+</body>
+</html>
