@@ -1,101 +1,76 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Play Diamond Demo</title>
-
   <style>
     body {
       font-family: Arial, sans-serif;
-      margin: 0;
-      background: #f2f2f2;
       text-align: center;
+      background: #f4f4f4;
+      padding: 30px;
     }
 
-    header {
-      background: #222;
-      color: white;
-      padding: 20px;
-    }
-
-    .demo {
-      color: red;
-      font-weight: bold;
-      padding: 15px;
-    }
-
-    .slot {
+    .box {
+      max-width: 420px;
+      margin: auto;
       background: white;
-      margin: 10px auto;
-      padding: 15px;
-      max-width: 400px;
-      border-radius: 10px;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 3px 12px #ccc;
+    }
+
+    .result {
+      font-size: 32px;
+      font-weight: bold;
+      margin: 20px 0;
     }
 
     .time {
-      font-size: 20px;
-      font-weight: bold;
+      color: #666;
     }
 
-    .number {
-      font-size: 35px;
-      font-weight: bold;
-      margin: 8px;
+    .notice {
+      font-size: 13px;
+      color: #777;
+      margin-top: 20px;
     }
   </style>
 </head>
 
 <body>
+  <div class="box">
+    <h1>Play Diamond Demo</h1>
+    <p>Fictional Timed Demo</p>
 
-<header>
-  <h1>Play Diamond Demo</h1>
-</header>
+    <div class="time" id="time"></div>
 
-<div class="demo">
-  DEMO • NON-GAMBLING • SAMPLE RESULTS ONLY
-</div>
+    <div class="result" id="result">Waiting...</div>
 
-<div id="results"></div>
+    <p class="notice">
+      Demo only. No betting, payment, prize or gambling.
+    </p>
+  </div>
 
-<script>
-const sampleResults = [
-  "21", "27", "45", "63", "81",
-  "09", "34", "56", "72", "18",
-  "40", "25", "67", "88", "31",
-  "54", "76", "03", "49", "60",
-  "22", "35", "91", "14", "58"
-];
+  <script>
+    const demoResults = ["DEMO-A", "DEMO-B", "DEMO-C", "DEMO-D"];
 
-const results = document.getElementById("results");
+    function updateDemo() {
+      const now = new Date();
 
-let slotNumber = 0;
+      document.getElementById("time").textContent =
+        "Current time: " + now.toLocaleTimeString();
 
-for (let minutes = 9 * 60; minutes <= 19 * 60; minutes += 15) {
+      // Changes only for the fictional demo display
+      const index = Math.floor(now.getMinutes() / 5) % demoResults.length;
 
-  let hour = Math.floor(minutes / 60);
-  let minute = minutes % 60;
+      document.getElementById("result").textContent =
+        demoResults[index];
+    }
 
-  let ampm = hour >= 12 ? "PM" : "AM";
-  let displayHour = hour % 12 || 12;
-
-  let time =
-    displayHour + ":" +
-    String(minute).padStart(2, "0") +
-    " " + ampm;
-
-  let value = sampleResults[slotNumber] || "00";
-
-  results.innerHTML += `
-    <div class="slot">
-      <div class="time">${time}</div>
-      <div class="number">${value}</div>
-    </div>
-  `;
-
-  slotNumber++;
-}
-</script>
-
+    updateDemo();
+    setInterval(updateDemo, 1000);
+  </script>
 </body>
 </html>
